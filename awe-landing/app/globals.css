@@ -1,0 +1,495 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* ============================================= */
+/* NEO-BRUTALISM DESIGN SYSTEM                   */
+/* ============================================= */
+
+:root {
+  --bg: #e8e4dc;
+  --bg-secondary: #f5f0e8;
+  --fg: #1a1a1a;
+  --fg-secondary: #444444;
+
+  /* Neo-brut bold palette */
+  --purple: #8b5cf6;
+  --purple-light: #c4b5fd;
+  --cyan: #06b6d4;
+  --orange: #fb923c;
+  --pink: #f472b6;
+  --green: #4ade80;
+  --red: #f87171;
+  --yellow: #facc15;
+  --blue: #60a5fa;
+
+  /* Core brutalism tokens */
+  --border: 3px solid #1a1a1a;
+  --border-thick: 4px solid #1a1a1a;
+  --shadow: 6px 6px 0px #1a1a1a;
+  --shadow-lg: 8px 8px 0px #1a1a1a;
+  --shadow-sm: 4px 4px 0px #1a1a1a;
+  --radius: 0px;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-primary: var(--purple);
+  --color-secondary: var(--cyan);
+  --font-sans: 'Space Grotesk', var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================= */
+/* Background - crosshatch pattern               */
+/* ============================================= */
+
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.06) 0%, transparent 50%);
+  z-index: -2;
+}
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(26, 26, 26, 0.04) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(26, 26, 26, 0.04) 2px, transparent 2px);
+  background-size: 40px 40px;
+  z-index: -1;
+}
+
+/* Hide floating orbs - not needed for brutalism */
+.floating-orb {
+  display: none;
+}
+
+/* ============================================= */
+/* BRUT Card (replaces glassmorphism)            */
+/* ============================================= */
+
+.glass-card {
+  background: #ffffff;
+  border: var(--border-thick);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.glass-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 10px 10px 0px #1a1a1a;
+}
+
+/* ============================================= */
+/* Hero Entrance                                 */
+/* ============================================= */
+
+.hero-entrance {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-logo-container {
+  position: relative;
+}
+
+.hero-logo-container::after {
+  display: none;
+}
+
+.logo-glow {
+  filter: none;
+  transition: transform 0.2s ease;
+}
+
+.logo-glow:hover {
+  transform: rotate(-5deg) scale(1.1);
+  filter: none;
+}
+
+/* ============================================= */
+/* Text Styles                                   */
+/* ============================================= */
+
+.gradient-text {
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: var(--purple);
+  background-clip: unset;
+  color: var(--purple);
+}
+
+.glow-text {
+  text-shadow: none;
+}
+
+/* ============================================= */
+/* Buttons - chunky brutalist                    */
+/* ============================================= */
+
+.btn-primary {
+  background: var(--purple);
+  color: white;
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  padding: 16px 36px;
+  border-radius: var(--radius);
+  border: 3px solid #1a1a1a;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: all 0.1s ease;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0px #1a1a1a;
+}
+
+.btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #1a1a1a;
+}
+
+.btn-primary::before {
+  display: none;
+}
+
+.btn-secondary {
+  background: white;
+  color: #1a1a1a;
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  padding: 16px 36px;
+  border-radius: var(--radius);
+  border: 3px solid #1a1a1a;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: all 0.1s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-secondary:hover {
+  background: var(--yellow);
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0px #1a1a1a;
+}
+
+.btn-secondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #1a1a1a;
+}
+
+/* ============================================= */
+/* Feature Cards                                 */
+/* ============================================= */
+
+.feature-card {
+  transition: all 0.1s ease;
+  background: white;
+}
+
+.feature-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 10px 10px 0px #1a1a1a;
+  border-color: #1a1a1a;
+}
+
+.feature-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #1a1a1a;
+}
+
+.feature-card:hover .feature-icon {
+  transform: rotate(-8deg) scale(1.15);
+}
+
+.feature-icon {
+  transition: transform 0.2s ease;
+}
+
+/* ============================================= */
+/* State Machine Pills                           */
+/* ============================================= */
+
+.state-pill {
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  border: 3px solid #1a1a1a;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.1s ease;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+.state-pill:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #1a1a1a;
+  filter: none;
+}
+
+/* ============================================= */
+/* Code Preview Card                             */
+/* ============================================= */
+
+.code-preview-card {
+  box-shadow: var(--shadow-lg);
+  transition: all 0.1s ease;
+  background: #1a1a1a !important;
+  border: 4px solid #1a1a1a;
+}
+
+.code-preview-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 11px 11px 0px #1a1a1a;
+}
+
+/* ============================================= */
+/* Architecture Box                              */
+/* ============================================= */
+
+.architecture-box {
+  background: white;
+  border: 3px solid #1a1a1a;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.1s ease;
+}
+
+.architecture-box:hover {
+  border-color: var(--purple);
+  background: var(--purple-light);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #1a1a1a;
+}
+
+/* ============================================= */
+/* Stats                                         */
+/* ============================================= */
+
+.stat-number {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--purple);
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: unset;
+  background-clip: unset;
+  letter-spacing: -2px;
+}
+
+/* ============================================= */
+/* Navigation                                    */
+/* ============================================= */
+
+.nav-link {
+  position: relative;
+  color: var(--fg);
+  transition: color 0.15s ease;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nav-link:hover {
+  color: var(--purple);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--purple);
+  transition: width 0.2s ease;
+  border-radius: 0;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ============================================= */
+/* Animated Border (neo-brut version)            */
+/* ============================================= */
+
+.animated-border {
+  position: relative;
+  background: white;
+  border-radius: var(--radius);
+  border: 4px solid #1a1a1a;
+  box-shadow: var(--shadow-lg);
+}
+
+.animated-border::before {
+  display: none;
+}
+
+/* ============================================= */
+/* Float animation - chunky bounce               */
+/* ============================================= */
+
+.float {
+  animation: brutFloat 3s ease-in-out infinite;
+}
+
+@keyframes brutFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(-3deg);
+  }
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  animation: brutBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes brutBounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* ============================================= */
+/* Responsive                                    */
+/* ============================================= */
+
+@media (max-width: 768px) {
+  .stat-number {
+    font-size: 2.2rem;
+  }
+
+  :root {
+    --shadow: 4px 4px 0px #1a1a1a;
+    --shadow-lg: 6px 6px 0px #1a1a1a;
+    --shadow-sm: 3px 3px 0px #1a1a1a;
+  }
+}
+
+/* ============================================= */
+/* Scrollbar                                     */
+/* ============================================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-left: 3px solid #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--purple);
+  border: 2px solid #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan);
+}
+
+/* ============================================= */
+/* Selection Color                               */
+/* ============================================= */
+
+::selection {
+  background: var(--yellow);
+  color: #1a1a1a;
+}
+
+/* ============================================= */
+/* Misc overrides for neo-brutalism              */
+/* ============================================= */
+
+/* Tables */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+table th {
+  color: var(--fg) !important;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+table tr {
+  border-bottom: 2px solid #1a1a1a !important;
+}
+
+table td {
+  color: var(--fg-secondary) !important;
+  font-weight: 500;
+}
+
+/* Fix text colors for light bg */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--fg);
+}
+
+p {
+  color: var(--fg-secondary);
+}
+
+/* Ensure code block stays dark */
+pre,
+code {
+  font-family: 'Space Mono', 'Courier New', monospace;
+}
